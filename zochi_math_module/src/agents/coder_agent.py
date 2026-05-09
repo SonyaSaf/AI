@@ -6,12 +6,11 @@ from src.core.llm import llm
 
 def extract_python_code(text: str) -> str:
     """Вспомогательная функция: вырезает чистый код из ответа модели."""
-    # Ищем текст между ```python и ``` или просто ``` и ```
+
     match = re.search(r'```(?:python)?(.*?)```', text, re.DOTALL | re.IGNORECASE)
     if match:
         return match.group(1).strip()
 
-    # Если кавычек нет, но есть лишний текст, пытаемся почистить (удалить "Вот код:")
     cleaned = text.replace("Вот код:", "").replace("Вот исправленный код:", "").strip()
     return cleaned
 
